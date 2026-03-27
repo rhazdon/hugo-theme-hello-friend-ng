@@ -266,6 +266,31 @@ pre {
   }
 }
 
+code[class*="language-"] {
+  // PrismJS has shadows, but they look strange in light mode
+  text-shadow: none;
+
+  @media (prefers-color-scheme: dark) {
+    color: $dark-color;
+  }
+
+  @media (prefers-color-scheme: light) {
+    color: $light-color;
+  }
+
+  [data-theme=dark] & {
+    color: $dark-color;
+  }
+
+  [data-theme=light] & {
+    color: $light-color;
+  }
+}
+
+pre[class*="language-"] {
+  box-shadow: none;
+}
+
 blockquote {
   border-left: 3px solid #3eb0ef;
   margin: 40px;
