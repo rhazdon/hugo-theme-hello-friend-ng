@@ -210,7 +210,7 @@ em, i, strong {
   }
 }
 
-> code {
+code {
   font-family: Consolas, Monaco, Andale Mono, Ubuntu Mono, monospace;
   font-display: auto;
   font-feature-settings: normal;
@@ -257,30 +257,39 @@ pre {
     word-wrap: break-word;
   }
 
-  > .code {
+  > code {
     background: none !important;
     margin: 0;
     padding: 0;
     font-size: inherit;
-    // Default
-    color: #ccc;
-
-    @media (prefers-color-scheme: dark) {
-      color: inherit;
-    }
-  
-    @media (prefers-color-scheme: light) {
-      color: #ccc;
-    }
-  
-    [data-theme=dark] & {
-      color: inherit;
-    }
-  
-    [data-theme=light] & {
-      color: #ccc;
-    }
+    color: inherit;
   }
+}
+
+code[class*="language-"] {
+  // PrismJS has shadows, but they look strange in light mode
+  text-shadow: none;
+
+  @media (prefers-color-scheme: dark) {
+    color: $dark-color;
+  }
+
+  @media (prefers-color-scheme: light) {
+    color: $light-color;
+  }
+
+  [data-theme=dark] & {
+    color: $dark-color;
+  }
+
+  [data-theme=light] & {
+    color: $light-color;
+  }
+}
+
+pre[class*="language-"] {
+  box-shadow: none;
+  border: none;
 }
 
 blockquote {
