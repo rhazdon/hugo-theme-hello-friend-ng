@@ -210,7 +210,7 @@ em, i, strong {
   }
 }
 
-> code {
+code {
   font-family: Consolas, Monaco, Andale Mono, Ubuntu Mono, monospace;
   font-display: auto;
   font-feature-settings: normal;
@@ -257,7 +257,7 @@ pre {
     word-wrap: break-word;
   }
 
-  > .code {
+  > code {
     background: none !important;
     margin: 0;
     padding: 0;
